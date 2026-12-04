@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logotipli nomer ramkalari</title>
+<meta name="description" content="Hard Dizayn: xohlagan logotip va yozuv tushirilgan avtomobil nomer ramkalari. Ishlab chiqaruvchidan, Urganch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;800&family=Roboto+Condensed:wght@700&family=Roboto+Slab:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shahdam, avtomobilcha, ustaxona ishonchi
+   IDEA: mashinaning orqa qismi — nomer ramkasi sahnaning qahramoni
+   PICTURE: jonli konstruktor: yozasiz — ramka darhol o'zgaradi
+   COLOUR and TYPE: asfalt #16181d, Hard Dizayn qizili #d7192a, navy #1b2a55; Russo One + Manrope
+   LAYOUT: tepada konstruktor, keyin kimlar uchun, ulgurji, buyurtma formasi */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#101216);--card:light-dark(#fff,#1a1d23);--ink:light-dark(#16181d,#eef0f3);--mut:light-dark(#5b6170,#9aa1ad);--line:light-dark(#dfe1e5,#2a2e36);--red:#d7192a;--navy:#1b2a55;--asph:#16181d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One",Manrope,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--red);color:#fff;font:800 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--asph);color:#fff;border-bottom:3px solid var(--red)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:"Russo One",sans-serif;font-size:20px;color:#fff;text-decoration:none}.brand b{color:var(--red);font-weight:400}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.top nav a{color:#cfd3da;text-decoration:none;font-weight:600}
+.top nav a:hover{color:#fff}.top .tel{color:#fff;font-weight:800;white-space:nowrap}
+@media(max-width:600px){.top nav .hide{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><b>H</b>ARD DIZAYN</a>
+  <nav>
+    <a class="hide" href="#kimlar">Kimlar uchun</a>
+    <a class="hide" href="#ulgurji">Ulgurji</a>
+    <a href="#buyurtma">Buyurtma</a>
+    <a class="tel" href="tel:+998905590747">90 559 07 47</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 70% 0%,#2a2f3a 0%,var(--asph) 60%);color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
+.hero .lead{color:#c3c8d1;max-width:60ch;margin:0 0 24px;font-size:17px}
+.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:relative;border-radius:18px;padding:clamp(18px,4vw,44px) clamp(12px,3vw,36px) 30px;background:linear-gradient(#3a3f4a,#22262e 70%);box-shadow:inset 0 -40px 60px rgba(0,0,0,.45),0 20px 40px rgba(0,0,0,.35);overflow:hidden}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:10px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(10px)}
+.stage.dark{background:linear-gradient(#07080b,#020203)}
+.stage svg{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.stage small{position:relative;z-index:1;display:block;text-align:center;color:#9aa1ad;margin-top:14px;font-size:13px}
+.ctrl{background:#1f232b;border:1px solid #2f3540;border-radius:16px;padding:20px;display:grid;gap:14px}
+.ctrl label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#dfe3e9}
+.ctrl input[type=text],.ctrl input[type=file]{font:16px Manrope,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #3a414d;background:#12151a;color:#fff;width:100%}
+.ctrl input[type=file]{padding:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #3a414d;background:#12151a;color:#e7eaef;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--red)}
+.chip svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.help{border-top:1px solid #2f3540;padding-top:14px;display:grid;gap:10px}.help p{margin:0;color:#c3c8d1;font-size:14px}
+.btn.tg{background:#229ed9}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw[aria-pressed=true]{border-color:#ffb400}
+.ctrl .sub{font-size:13px;color:#9aa1ad;font-weight:400}
+.ok{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;color:#c3c8d1;font-size:14px}
+.ok span{background:rgba(255,255,255,.07);padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero"><div class="wrap">
+  <h1>Mashinangizga o'z imzoingizni qo'ying</h1>
+  <p class="lead">Nomer ramkasiga xohlagan logotip va yozuvni tushirib, o'zimiz ishlab chiqaramiz. Pastda yozib ko'ring: ramka darhol o'zgaradi.</p>
+  <div class="studio">
+    <div>
+      <div class="stage">
+        <div class="row vw" id="view" style="position:relative;z-index:1;justify-content:center;margin-bottom:16px">
+          <button type="button" class="chip" data-v="1" aria-pressed="true">Nomerli</button>
+          <button type="button" class="chip" data-v="0" aria-pressed="false">Nomersiz</button>
+          <button type="button" class="chip" id="night" aria-pressed="false">🌙 Kechasi</button>
+        </div>
+        <svg id="frame" viewBox="-4 -4 908 248" role="img" aria-label="Nomer ramkasi ko'rinishi"></svg>
+        <small>Namuna nomer. Ramka raqamlar, bayroq va hudud kodini yopmaydi.</small>
+      </div>
+      <div class="ok"><span>Ishlab chiqaruvchidan</span><span>1 donadan katta partiyagacha</span><span>Urganch, Xorazm</span></div>
+    </div>
+    <form class="ctrl" id="cfg" onsubmit="return false">
+      <div><div class="sub" style="margin-bottom:6px;color:#dfe3e9;font-weight:600;font-size:14px">Mashinangiz nomeri (ramka unda qanday ko'rinishini ko'rish uchun)</div>
+        <div style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px">
+          <input type="text" id="pReg" maxlength="2" inputmode="numeric" value="90" aria-label="Hudud kodi" style="text-align:center">
+          <input type="text" id="pNum" maxlength="9" value="K 758 AB" aria-label="Nomer" autocapitalize="characters" style="text-transform:uppercase">
+        </div></div>
+      <label>Ramkadagi yozuv
+        <input type="text" id="tBot" maxlength="26" value="HARD DIZAYN" autocapitalize="characters">
+        <span class="sub">Pastki qismga tushiriladi: ism, firma nomi, telefon yoki ibora.</span>
+      </label>
+      <div><div class="sub" style="margin-bottom:6px">Tayyor g'oyalar</div>
+        <div class="row" id="presets"></div></div>
+      <div><div class="sub" style="margin-bottom:6px">Ikonkalar (bir nechtasini tanlash mumkin)</div>
+        <div class="row" id="icons"></div></div>
+      <div><div class="sub" style="margin-bottom:6px">Ramka rangi</div>
+        <div class="row" id="fcol"></div></div>
+      <div><div class="sub" style="margin-bottom:6px">Yozuv rangi</div>
+        <div class="row" id="tcol"></div></div>
+      <div><div class="sub" style="margin-bottom:6px">Rang turi</div>
+        <div class="row" id="mat">
+          <button type="button" class="chip" data-m="oddiy" aria-pressed="true">Oddiy</button>
+          <button type="button" class="chip" data-m="otraj" aria-pressed="false">Otrajatelniy (nur qaytaradi)</button>
+        </div>
+        <span class="sub" id="matHint">Kunduzi chiroyli, kechasi ko'rinmaydi.</span></div>
+      <label>Logotipingiz (ixtiyoriy)
+        <input type="file" id="logo" accept="image/png">
+        <span class="sub" style="display:block;background:rgba(255,212,0,.12);border:1px solid rgba(255,212,0,.45);color:#ffe27a;border-radius:10px;padding:10px 12px;font-weight:600">Iltimos, logotip rangini ramkaga mos qilib o'zingiz tanlang va PNG rasm yuklang (shaffof fonli bo'lsa yaxshi).</span>
+      </label>
+      <label id="lsBox" hidden>Logotip o'lchami: <span id="lsV">100%</span>
+        <input type="range" id="ls" min="20" max="64" step="1" value="26" style="width:100%;min-height:44px;accent-color:var(--red)">
+      </label>
+      <a class="btn" href="#buyurtma">Shu dizaynni buyurtma qilish</a>
+      <div class="help">
+        <p>O'zingiz uchun maxsus dizayn qildirmoqchi bo'lsangiz yoki mutaxassis bilan bog'lanmoqchi bo'lsangiz:</p>
+        <a class="btn tg" href="https://t.me/harddizayn?text=Salom%21%20Podnomer%20zakaz%20bermoqchiman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M21.5 3.5 2.5 10.9l6.3 2.3 9.3-6.4-7.1 7.7.2 5.6 3.1-3.6 4.4 3.3z" fill="#fff"/></svg>Mutaxassis bilan bog'lanish</a>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{margin:0;color:var(--mut)}
+.card svg{width:44px;height:44px;margin-bottom:10px}
+</style>
+<section class="band" id="kimlar"><div class="wrap">
+  <h2>Kimlar uchun</h2>
+  <p style="color:var(--mut);max-width:62ch;margin:0">Bitta ramka ham, butun avtopark uchun yuzlab ramka ham bir xil sifatda tayyorlanadi.</p>
+  <div class="grid4" id="who"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:22px;border-top:3px solid var(--red)}
+.step{padding:18px 18px 0 0}
+.step b{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:18px;margin-bottom:4px}
+.step p{margin:0;color:var(--mut)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Qanday buyurtma beriladi</h2>
+  <div class="steps">
+    <div class="step"><b>Dizayn</b><p>Yuqoridagi konstruktorda yozuv va rangni tanlaysiz yoki logotipingizni yuborasiz.</p></div>
+    <div class="step"><b>Kelishuv</b><p>Biz siz bilan bog'lanib, narx va muddatni aytamiz, maket yuboramiz.</p></div>
+    <div class="step"><b>Ishlab chiqarish</b><p>Ramkani o'z ustaxonamizda tayyorlaymiz.</p></div>
+    <div class="step"><b>Topshirish</b><p>Tayyor ramkani olib ketasiz yoki yetkazib beramiz.</p></div>
+  </div>
+</div></section>
+
+<style>
+.whole{background:var(--navy);color:#fff}
+.whole .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.whole p{color:#c9d1e6;margin:0 0 18px}
+.whole ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.whole li{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+.whole li b{display:block}
+@media(max-width:760px){.whole .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band whole" id="ulgurji"><div class="wrap cols">
+  <div>
+    <h2>Ulgurji va firmalar uchun</h2>
+    <p>Avtosalon, taksi parki, avtomaktab yoki moyka bo'lsangiz, logotipingiz tushirilgan ramka mijozingizning mashinasida har kuni shahar bo'ylab yuradi. Do'konlar va sotuvchilarga esa ulgurji narxda yetkazib beramiz.</p>
+    <a class="btn" href="#buyurtma">Ulgurji narxni so'rash</a>
+  </div>
+  <ul>
+    <li><b>Vositachisiz narx</b>O'zimiz ishlab chiqaramiz, ustama qo'shilmaydi.</li>
+    <li><b>Partiya qancha katta bo'lsa, narx shuncha past</b>Aniq narxni miqdorga qarab aytamiz.</li>
+    <li><b>Bepul maket</b>Buyurtmadan oldin ramka qanday chiqishini ko'rsatamiz.</li>
+  </ul>
+</div></section>
+
+<style>
+.order .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.f{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.f label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.f input,.f select,.f textarea{font:16px Manrope,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.out{display:none;background:var(--card);border:2px solid var(--red);border-radius:16px;padding:20px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font:14px/1.5 Manrope,sans-serif;margin:10px 0 14px}
+.contact p{color:var(--mut)}
+.contact a.big{display:block;font-family:"Russo One",sans-serif;font-size:clamp(24px,3vw,32px);color:var(--ink);text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.order .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band order" id="buyurtma"><div class="wrap cols">
+  <div class="contact">
+    <h2>Buyurtma berish</h2>
+    <p>Formani to'ldiring: sayt buyurtma matnini tayyorlaydi, siz uni Telegramda bizga yuborasiz. Yoki to'g'ridan-to'g'ri qo'ng'iroq qiling.</p>
+    <a class="big" href="tel:+998905590747">+998 90 559 07 47</a>
+    <a class="btn tg" style="margin-top:14px" href="https://t.me/harddizayn?text=Salom%21%20Podnomer%20zakaz%20bermoqchiman" target="_blank" rel="noopener">Mutaxassis bilan bog'lanish</a>
+    <p style="margin-top:14px">Telegram: <a href="https://t.me/harddizayn">@harddizayn</a><br>Instagram: <a href="https://instagram.com/hard_dizayn">@hard_dizayn</a></p>
+  </div>
+  <div>
+    <form class="f" id="ord" novalidate>
+      <label>Ismingiz<input id="oName" autocomplete="name" required></label>
+      <label>Telefon raqamingiz<input id="oTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998" required></label>
+      <label>Kim uchun
+        <select id="oType"><option>O'zim uchun</option><option>Firma uchun (logotipli)</option><option>Ulgurji, qayta sotish uchun</option></select>
+      </label>
+      <label>Nechta kerak<input id="oQty" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label>Izoh (ixtiyoriy)<textarea id="oNote" placeholder="Masalan: 2 ta oldiga va orqaga"></textarea></label>
+      <div class="err" id="oErr" role="alert"></div>
+      <button class="btn" type="submit" id="oBtn">Buyurtma berish</button>
+    </form>
+    <div class="out" id="out" aria-live="polite">
+      <h3 id="outH">Buyurtmangiz tayyor</h3>
+      <div id="outT">Matnni nusxalab, Telegramda @harddizayn ga yuboring. Logotipingiz bo'lsa, rasmini ham qo'shib yuboring.</div>
+      <pre id="msg"></pre>
+      <div class="row">
+        <button class="btn" type="button" id="copy">Matnni nusxalash</button>
+        <a class="btn ghost" href="https://t.me/harddizayn">Telegramni ochish</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.foot{background:var(--asph);color:#9aa1ad;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot b{color:#fff}
+</style>
+<footer class="band foot"><div class="wrap">
+  <div><b>HARD DIZAYN</b> · tashqi va ichki reklama · Urganch</div>
+  <div>Har kuni yangilikka intilamiz!</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FRAMES=[["Qora","#141518"],["Kumush","#a9adb3"],["Qizil","#c8141f"],["Ko'k","#1b2a55"],["Oq","#f2f2f0"]];
+const TEXTS=[["Sariq","#ffd400"],["Oq","#ffffff"],["Qizil","#e01e2b"],["Oltin","#d9b25a"],["Qora","#111111"]];
+const PRESETS=[["Hard Dizayn","HARD DIZAYN",[]],["Ism","SARDOR",[]],["Avtosalon","AVTO SALON",[]],["To'y","KUYOV MASHINASI",[]],["Xorazm","XORAZM",[]],["Telefon","90 559 07 47",["phone"]],["Instagram","@hard_dizayn",["instagram"]],["Ijtimoiy tarmoqlar","@hard_dizayn",["instagram","telegram","youtube"]]];
+const st={bot:"HARD DIZAYN",fc:"#141518",tc:"#ffd400",logo:"",plate:true,icons:[],mat:"oddiy",night:false,ls:26,pr:"90",pn:"K 758 AB"};
+const MAT={oddiy:["Oddiy","Kunduzi chiroyli, kechasi ko'rinmaydi."],otraj:["Otrajatelniy","Fara nuri tushganda yozuv kechasi ham yarqirab ko'rinadi."]};
+$('mat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.mat=b.dataset.m;$('mat').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('matHint').textContent=MAT[st.mat][1];draw()};
+$('night').onclick=()=>{st.night=!st.night;$('night').setAttribute('aria-pressed',st.night);$('frame').closest('.stage').classList.toggle('dark',st.night);draw()};
+const ICONS={
+ instagram:["Instagram",c=>`<rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="${c}" stroke-width="2.3"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="${c}" stroke-width="2.3"/><circle cx="17.4" cy="6.6" r="1.3" fill="${c}"/>`],
+ telegram:["Telegram",c=>`<path d="M21.5 3.5 2.5 10.9l6.3 2.3 9.3-6.4-7.1 7.7.2 5.6 3.1-3.6 4.4 3.3z" fill="${c}"/>`],
+ youtube:["YouTube",(c,f)=>`<rect x="1.5" y="5" width="21" height="14" rx="4.2" fill="${c}"/><path d="M10 8.8v6.4l5.4-3.2z" fill="${f}"/>`],
+ phone:["Telefon",c=>`<path d="M6.6 2.8h3.1l1.6 4.6-2.3 1.7a12.5 12.5 0 0 0 5.9 5.9l1.7-2.3 4.6 1.6v3.1a2.6 2.6 0 0 1-2.8 2.6A16.2 16.2 0 0 1 4 5.6a2.6 2.6 0 0 1 2.6-2.8z" fill="${c}"/>`],
+ whatsapp:["WhatsApp",c=>`<path d="M3.8 20.3 5.1 16A8.7 8.7 0 1 1 8.3 19z" fill="none" stroke="${c}" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.8 8.3c0 3.8 3.1 6.9 6.9 6.9l1.1-1.7-2.1-1.1-1 .8a5.2 5.2 0 0 1-2.4-2.4l.8-1-1.1-2.1z" fill="${c}"/>`],
+ tiktok:["TikTok",c=>`<path d="M13.8 3v11.6a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/><path d="M13.8 3c.4 2.9 2.3 4.7 5.2 4.9" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`],
+ facebook:["Facebook",c=>`<path d="M13.6 21.5v-7.8h2.7l.4-3.1h-3.1V8.7c0-.9.3-1.5 1.6-1.5h1.7V4.4a22 22 0 0 0-2.5-.1c-2.4 0-4 1.5-4 4.1v2.2H7.7v3.1h2.7v7.8z" fill="${c}"/>`]};
+$('icons').innerHTML=Object.entries(ICONS).map(([k,[n,f]])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 24 24">${f('currentColor','#12151a')}</svg>${n}</button>`).join('');
+$('icons').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,i=st.icons.indexOf(k);if(i<0)st.icons.push(k);else st.icons.splice(i,1);b.setAttribute('aria-pressed',i<0);draw()};
+
+function swatches(el,list,key){
+  el.innerHTML=list.map(([n,c])=>`<button type="button" class="sw" title="${n}" aria-label="${n}" data-c="${c}" style="background:${c}" aria-pressed="${st[key]===c}"></button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.sw');if(!b)return;st[key]=b.dataset.c;el.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+}
+swatches($('fcol'),FRAMES,'fc');swatches($('tcol'),TEXTS,'tc');
+$('presets').innerHTML=PRESETS.map(([n],i)=>`<button type="button" class="chip" data-i="${i}">${n}</button>`).join('');
+$('presets').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const p=PRESETS[b.dataset.i];$('tBot').value=st.bot=p[1];st.icons=[...p[2]];$('icons').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',st.icons.includes(x.dataset.k)));draw()};
+$('view').onclick=e=>{const b=e.target.closest('.chip[data-v]');if(!b)return;st.plate=b.dataset.v==='1';$('view').querySelectorAll('.chip[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+
+function outline(w,h=30){
+  const c=450,x1=c-w/2,x2=c+w/2,b=205+h;
+  return `M28 0H872A28 28 0 0 1 900 28V177A28 28 0 0 1 872 205H${x2}V${b-15}A15 15 0 0 1 ${x2-15} ${b}H${x1+15}A15 15 0 0 1 ${x1} ${b-15}V205H28A28 28 0 0 1 0 177V28A28 28 0 0 1 28 0Z`;
+}
+function holes(){
+  // ramkaning nomersiz holatidagi kesimlari (chap tomon, o'ng tomonga ko'zgu)
+  const L=`<circle cx="45" cy="105" r="7"/><rect x="74" y="45" width="11" height="110" rx="5"/>
+   <rect x="105" y="27" width="58" height="55" rx="3"/><rect x="105" y="128" width="58" height="55" rx="3"/>
+   <rect x="96" y="99" width="84" height="13" rx="6"/><rect x="190" y="45" width="11" height="110" rx="5"/>
+   <circle cx="222" cy="105" r="7"/><rect x="243" y="45" width="11" height="110" rx="5"/>
+   <rect x="281" y="27" width="58" height="55" rx="3"/><rect x="281" y="128" width="58" height="55" rx="3"/>
+   <rect x="264" y="99" width="84" height="13" rx="6"/><rect x="358" y="45" width="11" height="110" rx="5"/>`;
+  return `<g fill="#fff">${L}<g transform="translate(900 0) scale(-1 1)">${L}</g></g>`;
+}
+function plate(){
+  return `<rect x="12" y="12" width="876" height="181" rx="6" fill="#fff"/>
+  <rect x="26" y="26" width="848" height="153" rx="10" fill="none" stroke="#111" stroke-width="8"/>
+  <rect x="181" y="30" width="7" height="145" fill="#111"/>
+  <g font-family="'Roboto Condensed','Arial Narrow',sans-serif" font-weight="700" fill="#111" text-anchor="middle">
+    <text x="105" y="140" font-size="96">${esc(st.pr)}</text>
+    <text id="pn" x="484" y="152" font-size="132">${esc(st.pn)}</text>
+  </g>
+  <g transform="translate(788 44)"><rect width="56" height="12" fill="#1eb5e6"/><rect y="12" width="56" height="2" fill="#d7192a"/><rect y="14" width="56" height="11" fill="#fff" stroke="#e5e5e5" stroke-width=".5"/><rect y="25" width="56" height="2" fill="#d7192a"/><rect y="27" width="56" height="12" fill="#1eaa48"/></g>
+  <text x="816" y="160" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#1b9be0" text-anchor="middle">UZ</text>`;
+}
+const cw=()=>Math.round(80+(st.ls-22)*2.1);
+function bare(){
+  const mid=st.logo?`<image href="${st.logo}" x="${450-cw()/2}" y="${105-cw()*.6/2}" width="${cw()}" height="${cw()*.6}" preserveAspectRatio="xMidYMid meet"/>`:
+   `<text x="450" y="118" font-family="'Russo One',sans-serif" font-size="30" fill="#fff" text-anchor="middle">H DIZAYN</text>`;
+  return `<rect x="12" y="12" width="876" height="181" rx="4" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5"/>${holes()}${mid}`;
+}
+function draw(){
+  const s=$('frame'),light=['#f2f2f0','#a9adb3'].includes(st.fc);
+  const edge=light?'#8a8d92':'#c9ccd1';
+  const L=st.logo?st.ls:0,h=Math.max(30,L+8),my=205+h/2;
+  s.setAttribute('viewBox',`-4 -4 908 ${h+222}`);
+  const lg=st.logo?`<image id="tl" href="${st.logo}" x="0" y="${my-L/2}" width="${L}" height="${L}" preserveAspectRatio="xMidYMid meet"/>`:'';
+  const ic=st.icons.map((k,i)=>`<g class="ic" transform="translate(0 ${my-12.6})"><g transform="scale(1.05)">${ICONS[k][1](st.tc,st.fc)}</g></g>`).join('');
+  const rf=st.mat==='otraj',dim=st.night&&!rf;
+  const glow=rf?(st.night?'url(#gl2)':'url(#gl1)'):'';
+  s.innerHTML=`<defs><filter id="gl1" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="gl2" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <path class="ol" d="${outline(300)}" fill="${st.fc}" stroke="${edge}" stroke-width="2"/>
+  ${st.night?`<path class="ol" d="${outline(300)}" fill="#000" opacity=".72"/>`:''}
+  <g ${st.night?'opacity=".55"':''}>${st.plate?plate():bare()}</g>
+  <g filter="${glow}" opacity="${dim?.22:1}">${lg}<text id="fb" x="450" y="${my+9}" font-family="'Roboto Slab',Rockwell,serif" font-weight="800" font-size="27" fill="${st.tc}" text-anchor="middle" letter-spacing="1">${esc(st.bot)}</text>${ic}</g>`;
+  const pn=$('pn');if(pn){try{if(pn.getComputedTextLength()>560){pn.setAttribute('textLength',560);pn.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}}
+  const t=$('fb');let w=0;
+  try{w=t.getComputedTextLength()}catch(e){w=st.bot.length*18}
+  const mx=560-st.icons.length*31-(st.logo?L+8:0);if(w>mx){t.setAttribute('textLength',mx);t.setAttribute('lengthAdjust','spacingAndGlyphs');w=mx}
+  const n=st.icons.length,iw=n?n*31+6:0,lw=(st.logo?L+8:0)+iw,tab=Math.max(220,w+lw+50);
+  s.querySelectorAll('.ol').forEach(o=>o.setAttribute('d',outline(tab,h)));
+  const left=450-(w+lw)/2;let x=left;
+  if(st.logo){$('tl').setAttribute('x',x);x+=L+8}
+  s.querySelectorAll('.ic').forEach(g=>{g.setAttribute('transform',`translate(${x} ${my-12.6})`);x+=31});
+  t.setAttribute('x',left+lw+w/2);
+}
+$('pReg').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');st.pr=e.target.value;draw()};
+$('pNum').oninput=e=>{st.pn=e.target.value.toUpperCase();draw()};
+$('tBot').oninput=e=>{st.bot=e.target.value;draw()};
+$('ls').oninput=e=>{st.ls=+e.target.value;$('lsV').textContent=Math.round(st.ls/26*100)+'%';draw()};
+$('logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;$('lsBox').hidden=false;draw()};r.readAsDataURL(f)};
+draw();
+if(document.fonts)document.fonts.ready.then(draw);
+
+const WHO=[["Haydovchilar","Ismingiz, laqabingiz yoki sevimli iborangiz bilan: mashinangiz boshqalarnikidan ajralib turadi.","M8 30h28l-3-9H11z M10 30v5h5v-5 M29 30v5h5v-5"],
+["Avtosalonlar","Har bir sotilgan mashinaga salon logotipi: mashina yurgan sari sizni reklama qiladi.","M6 36V16l16-8 16 8v20z M16 36V24h12v12"],
+["Taksi va avtomaktablar","Butun avtopark uchun bir xil, brendlangan ramkalar.","M10 14h24v20H10z M10 20h24 M16 8h12v6"],
+["Do'kon va sotuvchilar","Ulgurji olib, o'z mijozlaringizga soting. Tayyor yoki individual dizayn.","M8 16h28l-2 20H10z M15 16a7 7 0 0 1 14 0"]];
+$('who').innerHTML=WHO.map(([t,p,d])=>`<div class="card"><svg viewBox="0 0 44 44" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+/* ===== BUYURTMA YUBORISH =====
+   WORKER_URL: Cloudflare Worker manzili. Bot tokeni Worker ichida yashirin saqlanadi, bu yerda emas. */
+const WORKER_URL="";
+
+function designPng(){
+  return new Promise((ok,bad)=>{
+    const svg=$('frame').cloneNode(true),vb=svg.getAttribute('viewBox').split(' ').map(Number),k=2;
+    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',vb[2]*k);svg.setAttribute('height',vb[3]*k);
+    const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+    const img=new Image();
+    img.onload=()=>{const pad=60,c=document.createElement('canvas');c.width=vb[2]*k+pad*2;c.height=vb[3]*k+pad*2;
+      const x=c.getContext('2d');x.fillStyle=st.night?'#050608':'#2b2f37';x.fillRect(0,0,c.width,c.height);x.drawImage(img,pad,pad);
+      URL.revokeObjectURL(url);c.toBlob(b=>b?ok(b):bad(new Error('png')),'image/png')};
+    img.onerror=()=>bad(new Error('svg'));img.src=url;
+  });
+}
+async function sendOrder(msg){
+  const fd=new FormData();fd.append('photo',await designPng(),'dizayn.png');fd.append('caption',msg.slice(0,1024));
+  if(st.logo)fd.append('logo',await (await fetch(st.logo)).blob(),'logo.png');
+  fd.append('name',$('oName').value.trim());
+  const r=await fetch(WORKER_URL,{method:'POST',body:fd});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||'worker');
+}
+
+$('ord').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('oName').value.trim(),tel=$('oTel').value.trim(),qty=Math.max(1,parseInt($('oQty').value,10)||1);
+  if(!name||tel.replace(/\D/g,'').length<9){$('oErr').textContent="Ism va to'liq telefon raqamini kiriting.";return}
+  $('oErr').textContent='';
+  const fc=(FRAMES.find(x=>x[1]===st.fc)||[''])[0],tc=(TEXTS.find(x=>x[1]===st.tc)||[''])[0];
+  const msg=`🚗 Nomer ramkasi buyurtmasi
+Ism: ${name}
+Telefon: ${tel}
+Kim uchun: ${$('oType').value}
+Soni: ${qty} ta
+Mashina nomeri: ${st.pr} ${st.pn}
+Ramkadagi yozuv: ${st.bot||'-'}
+Rang turi: ${MAT[st.mat][0]}
+Ikonkalar: ${st.icons.length?st.icons.map(k=>ICONS[k][0]).join(', '):"yo'q"}
+Ramka rangi: ${fc}
+Yozuv rangi: ${tc}
+Logotip: ${st.logo?'bor, o\'lchami '+Math.round(st.ls/26*100)+'%':"yo'q"}${$('oNote').value.trim()?'\nIzoh: '+$('oNote').value.trim():''}`;
+  $('msg').textContent=msg;
+  const show=(h,t)=>{$('outH').textContent=h;$('outT').textContent=t;$('out').classList.add('on');$('out').scrollIntoView({block:'nearest'})};
+  if(WORKER_URL){
+    const btn=$('oBtn');btn.disabled=true;btn.textContent='Yuborilmoqda…';
+    try{await sendOrder(msg);$('msg').hidden=true;$('copy').hidden=true;
+      show("Buyurtmangiz qabul qilindi ✓","Dizayn, buyurtma ma'lumotlari"+(st.logo?" va logotipingiz":"")+" bizga yuborildi. Mutaxassisimiz tez orada siz bilan bog'lanadi. Xohlasangiz, Telegramda o'zingiz ham yozishingiz mumkin.");}
+    catch(err){$('msg').hidden=false;$('copy').hidden=false;show("Avtomatik yuborib bo'lmadi","Internetni tekshiring yoki matnni nusxalab, Telegramda @harddizayn ga yuboring.");}
+    btn.disabled=false;btn.textContent='Buyurtma berish';
+  }else show('Buyurtmangiz tayyor',"Matnni nusxalab, Telegramda @harddizayn ga yuboring. Logotipingiz bo'lsa, rasmini ham qo'shib yuboring.");
+});
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('msg').textContent);b.textContent='Nusxalandi ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Belgilandi, nusxalang'}setTimeout(()=>b.textContent='Matnni nusxalash',2500)};
+}
+</script>
+</body>
+</html>
