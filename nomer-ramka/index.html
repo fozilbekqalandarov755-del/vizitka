@@ -67,6 +67,10 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .chip svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .help{border-top:1px solid #2f3540;padding-top:14px;display:grid;gap:10px}.help p{margin:0;color:#c3c8d1;font-size:14px}
 .btn.tg{background:#229ed9}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:#12151a;border:1px solid #3a414d;border-radius:12px;padding:12px 14px;color:#9aa1ad;font-size:14px}
+.price b{font-family:"Russo One",sans-serif;font-weight:400;font-size:28px;color:#ffd400;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-weight:600}
+.total b{font-family:"Russo One",sans-serif;font-weight:400;font-size:26px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .sw[aria-pressed=true]{border-color:#ffb400}
@@ -89,7 +93,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
         <svg id="frame" viewBox="-4 -4 908 248" role="img" aria-label="Nomer ramkasi ko'rinishi"></svg>
         <small>Namuna nomer. Ramka raqamlar, bayroq va hudud kodini yopmaydi.</small>
       </div>
-      <div class="ok"><span>Ishlab chiqaruvchidan</span><span>1 donadan katta partiyagacha</span><span>Urganch, Xorazm</span></div>
+      <div class="ok"><span>Oddiy: 150 000 so'm</span><span>Otrajatelniy: 250 000 so'm</span><span>Ishlab chiqaruvchidan</span><span>1 donadan katta partiyagacha</span><span>Urganch, Xorazm</span></div>
     </div>
     <form class="ctrl" id="cfg" onsubmit="return false">
       <div><div class="sub" style="margin-bottom:6px;color:#dfe3e9;font-weight:600;font-size:14px">Mashinangiz nomeri (ramka unda qanday ko'rinishini ko'rish uchun)</div>
@@ -111,10 +115,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
         <div class="row" id="tcol"></div></div>
       <div><div class="sub" style="margin-bottom:6px">Rang turi</div>
         <div class="row" id="mat">
-          <button type="button" class="chip" data-m="oddiy" aria-pressed="true">Oddiy</button>
-          <button type="button" class="chip" data-m="otraj" aria-pressed="false">Otrajatelniy (nur qaytaradi)</button>
+          <button type="button" class="chip" data-m="oddiy" aria-pressed="true">Oddiy · 150 000 so'm</button>
+          <button type="button" class="chip" data-m="otraj" aria-pressed="false">Otrajatelniy · 250 000 so'm</button>
         </div>
         <span class="sub" id="matHint">Kunduzi chiroyli, kechasi ko'rinmaydi.</span></div>
+      <div class="price"><span>Narxi</span><b id="pr1">150 000 so'm</b><span>/ dona</span></div>
       <label>Logotipingiz (ixtiyoriy)
         <input type="file" id="logo" accept="image/png">
         <span class="sub" style="display:block;background:rgba(255,212,0,.12);border:1px solid rgba(255,212,0,.45);color:#ffe27a;border-radius:10px;padding:10px 12px;font-weight:600">Iltimos, logotip rangini ramkaga mos qilib o'zingiz tanlang va PNG rasm yuklang (shaffof fonli bo'lsa yaxshi).</span>
@@ -212,6 +217,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       </label>
       <label>Nechta kerak<input id="oQty" type="number" min="1" value="1" inputmode="numeric"></label>
       <label>Izoh (ixtiyoriy)<textarea id="oNote" placeholder="Masalan: 2 ta oldiga va orqaga"></textarea></label>
+      <div class="total"><span id="tLine">1 dona × 150 000 so'm</span><b id="tSum">150 000 so'm</b></div>
       <div class="err" id="oErr" role="alert"></div>
       <button class="btn" type="submit" id="oBtn">Buyurtma berish</button>
     </form>
@@ -245,8 +251,12 @@ const FRAMES=[["Qora","#141518"],["Kumush","#a9adb3"],["Qizil","#c8141f"],["Ko'k
 const TEXTS=[["Sariq","#ffd400"],["Oq","#ffffff"],["Qizil","#e01e2b"],["Oltin","#d9b25a"],["Qora","#111111"]];
 const PRESETS=[["Hard Dizayn","HARD DIZAYN",[]],["Ism","SARDOR",[]],["Avtosalon","AVTO SALON",[]],["To'y","KUYOV MASHINASI",[]],["Xorazm","XORAZM",[]],["Telefon","90 559 07 47",["phone"]],["Instagram","@hard_dizayn",["instagram"]],["Ijtimoiy tarmoqlar","@hard_dizayn",["instagram","telegram","youtube"]]];
 const st={bot:"HARD DIZAYN",fc:"#141518",tc:"#ffd400",logo:"",plate:true,icons:[],mat:"oddiy",night:false,ls:26,pr:"90",pn:"K 758 AB"};
-const MAT={oddiy:["Oddiy","Kunduzi chiroyli, kechasi ko'rinmaydi."],otraj:["Otrajatelniy","Fara nuri tushganda yozuv kechasi ham yarqirab ko'rinadi."]};
-$('mat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.mat=b.dataset.m;$('mat').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('matHint').textContent=MAT[st.mat][1];draw()};
+const MAT={oddiy:["Oddiy","Kunduzi chiroyli, kechasi ko'rinmaydi.",150000],otraj:["Otrajatelniy","Fara nuri tushganda yozuv kechasi ham yarqirab ko'rinadi.",250000]};
+const som=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+" so'm";
+const qtyV=()=>Math.max(1,parseInt($('oQty').value,10)||1);
+function price(){const p=MAT[st.mat][2],q=qtyV();$('pr1').textContent=som(p);$('tLine').textContent=q+' dona × '+som(p);$('tSum').textContent=som(p*q)}
+$('oQty').addEventListener('input',price);
+$('mat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.mat=b.dataset.m;$('mat').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('matHint').textContent=MAT[st.mat][1];price();draw()};
 $('night').onclick=()=>{st.night=!st.night;$('night').setAttribute('aria-pressed',st.night);$('frame').closest('.stage').classList.toggle('dark',st.night);draw()};
 const ICONS={
  instagram:["Instagram",c=>`<rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="${c}" stroke-width="2.3"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="${c}" stroke-width="2.3"/><circle cx="17.4" cy="6.6" r="1.3" fill="${c}"/>`],
@@ -376,7 +386,7 @@ Kim uchun: ${$('oType').value}
 Soni: ${qty} ta
 Mashina nomeri: ${st.pr} ${st.pn}
 Ramkadagi yozuv: ${st.bot||'-'}
-Rang turi: ${MAT[st.mat][0]}
+Rang turi: ${MAT[st.mat][0]}\nNarxi: ${qty} dona × ${som(MAT[st.mat][2])} = ${som(MAT[st.mat][2]*qty)}
 Ikonkalar: ${st.icons.length?st.icons.map(k=>ICONS[k][0]).join(', '):"yo'q"}
 Ramka rangi: ${fc}
 Yozuv rangi: ${tc}
